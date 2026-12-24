@@ -84,7 +84,7 @@ want, value, _ = perfboard(sys.argv[1])
 where, pth, npth = legs(), drills("*-PTH.drl"), drills("*NPTH.drl")
 size = {(x, y): s for x, y, s in pth}
 report("%d drilled holes, one for every leg and none left over" % len(pth), set(size) == set(where.values()) and len(size) == len(where) == len(pth))
-report("two 3.2 mm mounting holes, 52 mm apart", sorted(npth) == sorted((x, y, 3.2) for x, y in d.HOLES.values()) and abs(npth[0][0] - npth[1][0]) == 52)
+report("two 3.2 mm mounting holes, 58 mm apart", sorted(npth) == sorted((x, y, 3.2) for x, y in d.HOLES.values()) and abs(npth[0][0] - npth[1][0]) == 58)
 
 copper, mask, silk = picture("*B_Cu.gbl"), picture("*B_Mask.gbs"), picture("*F_Silkscreen.gto")
 drilled = copper.astype(np.uint8)

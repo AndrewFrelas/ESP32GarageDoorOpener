@@ -142,7 +142,7 @@ def main():
             t.SetStart(at(*a)); t.SetEnd(at(*b)); t.SetWidth(MM(width)); t.SetLayer(pcbnew.B_Cu); t.SetNet(codes[net]); board.Add(t)
     for s in d.SILK:
         text(board, *s)
-    text(board, "SOLDER SIDE", 48.6, 34.5, 1.5, pcbnew.B_Cu)
+    text(board, "SOLDER SIDE", 51.1, 34.5, 1.5, pcbnew.B_Cu)
     z = pcbnew.ZONE(board)
     z.SetLayer(pcbnew.B_Cu); z.SetNet(codes["GND"]); z.SetLocalClearance(MM(d.CLEARANCE)); z.SetMinThickness(MM(0.5))
     z.SetPadConnection(pcbnew.ZONE_CONNECTION_THERMAL); z.SetThermalReliefGap(MM(0.5)); z.SetThermalReliefSpokeWidth(MM(d.THERMAL_SPOKE))
