@@ -181,11 +181,11 @@ Only have one door? Build the door 1 half plus the ground line, and set `doors` 
 
 ![Both sides of the PCB version](PCB_Layout/preview/GarageDoorBoard_both_sides.png)
 
-If you'd rather order a board than wire up a perfboard, there's a PCB design in [`PCB_Layout`](PCB_Layout/). It has the same parts and the same wiring as the perfboard, on a single copper layer because that's cheaper and easier to make. The folder has the KiCad project and a parts list, and the finished Gerber files are in there too, as [one zip](PCB_Layout/GarageDoorBoard_01_00_06_manufacturing.zip) you can upload to a PCB manufacturer.
+If you'd rather order a board than wire up a perfboard, there's a PCB design in [`PCB_Layout`](PCB_Layout/). It has the same parts and the same wiring as the perfboard, on a single copper layer because that's cheaper and easier to make. The folder has the KiCad project and a parts list, and the finished Gerber files are in there too, as [one zip](PCB_Layout/GarageDoorBoard_01_00_07_manufacturing.zip) you can upload to a PCB manufacturer.
 
 **Nobody has built or tested it yet, me included, so there's no guarantee it works.** What runs on my doors is the perfboard above. The PCB was only checked on the computer: KiCad finds no errors, and the wiring matches the perfboard connection by connection. If you try one, do the checks below first.
 
-It's made to fit a cheap 134 x 70 x 25 mm project box from AliExpress. That hasn't been tried either, so read the [notes in the folder](PCB_Layout/README.md) before you order.
+It's made to fit a cheap 134 x 70 x 25 mm project box, the kind you find on AliExpress. There's a [drawing of the box](PCB_Layout/preview/box.svg) with all the measurements, so you can match it to whatever you find. The fit hasn't been tried either, so read the [notes in the folder](PCB_Layout/README.md) before you order.
 
 ### Check it before you connect it
 
