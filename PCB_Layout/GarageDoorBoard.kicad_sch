@@ -1,7 +1,7 @@
 (kicad_sch (version 20230121) (generator eeschema)
 (uuid 01e1b5ae-fe69-559e-8efa-d82da727dc69)
 (paper "A4")
-(title_block (title "ESP32 garage door interface, two doors") (date "2026-12-24") (rev "01.00.06") (comment 1 "UNTESTED DESIGN. Nobody has built this board yet."))
+(title_block (title "ESP32 garage door interface, two doors") (date "2026-12-24") (rev "01.00.07") (comment 1 "UNTESTED DESIGN. Nobody has built this board yet."))
 (lib_symbols
 (symbol "Device:R" (pin_numbers hide) (pin_names (offset 0)) (in_bom yes) (on_board yes)
     (property "Reference" "R" (at 2.032 0 90)
