@@ -177,6 +177,16 @@ The two screw terminal blocks sit side by side on row J: J16 is RED 1, J14 is GN
 
 Only have one door? Build the door 1 half plus the ground line, and set `doors` to 1 in the settings later.
 
+### There's a PCB version too, but it's untested
+
+![Both sides of the PCB version](PCB_Layout/preview/GarageDoorBoard_both_sides.png)
+
+If you'd rather order a board than wire up a perfboard, there's a PCB design in [`PCB_Layout`](PCB_Layout/). It has the same parts and the same wiring as the perfboard, on a single copper layer because that's cheaper and easier to make. The folder has the KiCad project and a parts list, and the finished Gerber files are in there too, as [one zip](PCB_Layout/GarageDoorBoard_01_00_06_manufacturing.zip) you can upload to a PCB manufacturer.
+
+**Nobody has built or tested it yet, me included, so there's no guarantee it works.** What runs on my doors is the perfboard above. The PCB was only checked on the computer: KiCad finds no errors, and the wiring matches the perfboard connection by connection. If you try one, do the checks below first.
+
+It's made to fit a cheap 134 x 70 x 25 mm project box from AliExpress. That hasn't been tried either, so read the [notes in the folder](PCB_Layout/README.md) before you order.
+
 ### Check it before you connect it
 
 With nothing connected to the board, use the ohms range:
@@ -354,6 +364,7 @@ On the other side the ESP32 is a Matter device on your Wi-Fi, so your Google hub
 | `GarageDoor_01_00_32/web/` | The web pages in readable form. They're already inside the `.ino` |
 | `GarageDoor_01_00_32/tools/mkwebpage.py` | Only needed if you change the web pages. It puts them back into the `.ino` |
 | `docs/` | The schematic and the board layout |
+| `PCB_Layout/` | A PCB version of the board, **untested**. KiCad project, finished Gerber files and parts list |
 
 This version is my working firmware merged into one file. I tested the merged file on a spare board on my desk: start-up, restarts, web page and Wi-Fi update. It hasn't been on my own doors yet. Those run the version right before it, which has the same door code split over several files.
 
