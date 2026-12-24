@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light"><link rel="icon" href="data:,"><title>Garage Door Controller - Wi-Fi setup</title>
+<style>
+*{box-sizing:border-box}html{color-scheme:light}
+body{margin:0;background:#eef1f5;color:#1c2432;font:14px/1.5 -apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+.top{background:#1b2433;color:#fff;height:52px;display:flex;align-items:center;gap:10px;padding:0 18px}
+.lg{width:28px;height:28px;border-radius:4px;background:#2d6be0;display:flex;align-items:center;justify-content:center}
+.top b{font-size:13px;font-weight:600;display:block}.top span{font-size:11px;color:#aab4c3}
+main{max-width:520px;margin:0 auto;padding:20px}
+.pn{background:#fff;border:1px solid #d8dee7;border-radius:3px}
+.ph{min-height:40px;display:flex;align-items:center;padding:0 14px;border-bottom:1px solid #d8dee7;background:#f6f7f9}
+.ph h2{margin:0;font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#4a5465}
+.pb{padding:16px 14px}.pb p{margin:0 0 6px;color:#6a7586;font-size:13px}
+label{display:block;font-size:12px;font-weight:600;margin:14px 0 5px;color:#3d4757}
+input,select{width:100%;height:36px;padding:0 10px;border:1px solid #c6ced9;border-radius:3px;background:#fff;color:#1c2432;font-family:inherit;font-size:14px}
+input:focus,select:focus{outline:0;border-color:#2d6be0;box-shadow:0 0 0 2px #dbe7fb}
+.row{display:flex;gap:6px}.row select{flex:1}
+.btn{height:36px;padding:0 14px;border-radius:3px;border:1px solid #c6ced9;background:#fff;color:#1c2432;font-family:inherit;font-size:14px;font-weight:500;cursor:pointer;white-space:nowrap}
+.btn.p{background:#2d6be0;border-color:#2d6be0;color:#fff}.btn:disabled{opacity:.5}
+.chk{display:flex;align-items:center;gap:6px;margin-top:8px;font-size:12px;color:#6a7586}.chk input{width:auto;height:auto}
+.pf{display:flex;justify-content:flex-end;padding:10px 14px;border-top:1px solid #d8dee7;background:#f6f7f9}
+.msg{margin-top:14px;font-size:13px;padding:9px 12px;border:1px solid;border-left-width:3px;border-radius:3px;display:none}
+.msg.ok{display:block;background:#f1faf4;border-color:#b9e0c8;border-left-color:#13804a;color:#0d4a2b}.msg.bad{display:block;background:#fdf1f0;border-color:#efc0bb;border-left-color:#bf2c22;color:#6e1a13}
+.note{margin-top:14px;font-size:12px;color:#6a7586}
+</style></head><body>
+<div class="top"><div class="lg"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M3 10.5 12 4l9 6.5V20H3z"/><path d="M7 20v-7h10v7M7 16h10"/></svg></div>
+<div><b>Garage Door Controller</b><span>Wi-Fi setup</span></div></div>
+<main><div class="pn"><div class="ph"><h2>Connect to your Wi-Fi network</h2></div><div class="pb"><p>Choose your network and enter its password. The controller restarts and joins it.</p>
+<label for="net">Network</label><div class="row"><select id="net"><option value="">Scanning...</option></select><button type="button" class="btn" id="rs" onclick="scan()">Rescan</button></div>
+<label for="ssid">Network name</label><input id="ssid" autocomplete="off" autocapitalize="none" spellcheck="false">
+<label for="pass">Password</label><input id="pass" type="password" autocomplete="new-password">
+<div class="chk"><input type="checkbox" id="sp" onchange="document.getElementById('pass').type=this.checked?'text':'password'"><span>Show password</span></div>
+<div class="msg" id="m"></div></div><div class="pf"><button type="button" class="btn p" id="sv" onclick="save()">Save and connect</button></div></div>
+<div class="note">Door controls are not available on the setup network. After the controller joins your Wi-Fi, open http://<span id="hn">its-hostname</span>.local or its IP address from a device on that network.</div></main>
+<script>
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function msg(t,ok){var m=$('m');m.textContent=t;m.className='msg '+(ok?'ok':'bad')}
+fetch('/api/status',{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(j.wifi&&j.wifi.hostname)$('hn').textContent=j.wifi.hostname}).catch(function(){});
+function scan(){$('rs').disabled=true;fetch('/api/scan',{headers:{'X-Requested-With':'gd'},cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(j.scanning){setTimeout(scan,1500);return}
+$('rs').disabled=false;var seen={};var nets=j.networks.filter(function(n){if(!n.ssid||seen[n.ssid])return false;seen[n.ssid]=1;return true});
+$('net').innerHTML='<option value="">'+nets.length+' networks found</option>'+nets.map(function(n){return'<option value="'+esc(n.ssid)+'">'+esc(n.ssid)+' ('+n.rssi+' dBm'+(n.open?', open':'')+')</option>'}).join('')})
+.catch(function(){$('rs').disabled=false;setTimeout(scan,3000)})}
+function save(){var s=$('ssid').value.trim();if(!s){msg('Enter or choose a network name.',false);return}$('sv').disabled=true;
+var b='ssid='+encodeURIComponent(s)+'&pass='+encodeURIComponent($('pass').value);
+fetch('/api/wifi',{method:'POST',body:b,headers:{'X-Requested-With':'gd','Content-Type':'application/x-www-form-urlencoded'}}).then(function(r){return r.text().then(function(t){if(!r.ok)throw new Error(t);return t})})
+.then(function(t){msg(t,true)}).catch(function(e){$('sv').disabled=false;msg(e.message||'Could not save.',false)})}
+$('net').addEventListener('change',function(){if(this.value)$('ssid').value=this.value});
+scan();
+</script></body></html>

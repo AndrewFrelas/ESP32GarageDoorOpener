@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light"><link rel="icon" href="data:,"><title>Garage Door Controller</title>
+<style>
+:root{--nav:#1b2433;--nav2:#243047;--navtx:#aab4c3;--acc:#2d6be0;--acch:#2358bd;--bg:#eef1f5;--pn:#fff;--bd:#d8dee7;--bd2:#c6ced9;--th:#f6f7f9;
+--tx:#1c2432;--mu:#6a7586;--ok:#13804a;--okl:#e3f4ea;--wa:#a45d00;--wal:#fff1db;--bad:#bf2c22;--badl:#fde9e7;--inf:#1c63b7;--infl:#e5effb;--neu:#58636f;--neul:#eceff3}
+*{box-sizing:border-box}html{color-scheme:light}
+body{margin:0;background:var(--bg);color:var(--tx);font:13px/1.45 -apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+#side{position:fixed;left:0;top:0;bottom:0;width:216px;background:var(--nav);color:var(--navtx);display:flex;flex-direction:column;z-index:30}
+.brand{display:flex;align-items:center;gap:10px;height:52px;padding:0 16px;border-bottom:1px solid #2c374b}
+.brand .lg{width:28px;height:28px;border-radius:4px;background:var(--acc);display:flex;align-items:center;justify-content:center;flex:none}
+.brand b{display:block;color:#fff;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:150px}.brand span{font-size:11px;color:var(--navtx)}
+#nav{list-style:none;margin:10px 0;padding:0;flex:1}
+#nav a{display:flex;align-items:center;gap:10px;height:36px;padding:0 16px;color:var(--navtx);text-decoration:none;border-left:3px solid transparent;font-weight:500}
+#nav a:hover{background:var(--nav2);color:#fff}#nav a.on{background:var(--nav2);color:#fff;border-left-color:var(--acc)}
+#nav svg{width:16px;height:16px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sfoot{padding:12px 16px;border-top:1px solid #2c374b;font-size:11px;line-height:1.6}.sfoot div{display:flex;justify-content:space-between;gap:8px}.sfoot b{color:#dfe4ec;font-weight:500}
+#main{margin-left:216px;min-height:100vh}
+#hdr{height:52px;background:var(--pn);border-bottom:1px solid var(--bd);display:flex;align-items:center;gap:12px;padding:0 20px;position:sticky;top:0;z-index:20}
+#hdr h1{font-size:15px;font-weight:600;margin:0}#hdr .crumb{color:var(--mu);font-size:12px}
+.chips{margin-left:auto;display:flex;gap:6px;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 9px;border:1px solid var(--bd);border-radius:3px;font-size:11px;color:var(--mu);white-space:nowrap;background:#fbfcfd}
+.chip i{width:7px;height:7px;border-radius:50%;background:var(--ok);display:inline-block}.chip i.wa{background:#e39b00}.chip i.bad{background:var(--bad)}.chip i.neu{background:#9aa3ae}
+#menu{display:none;background:none;border:0;padding:4px;cursor:pointer}
+#content{padding:20px;max-width:1280px}section{display:none}section.on{display:block}
+.pn{background:var(--pn);border:1px solid var(--bd);border-radius:3px;margin-bottom:16px}
+.ph{display:flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-bottom:1px solid var(--bd);background:var(--th)}
+.ph h2{margin:0;font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#4a5465}.ph .r{margin-left:auto;display:flex;gap:6px;align-items:center}
+.pb{padding:14px}.pf{display:flex;gap:6px;justify-content:flex-end;padding:10px 14px;border-top:1px solid var(--bd);background:var(--th)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}.cols>.pn{margin-bottom:0;min-width:0}.colsw{margin-bottom:16px}
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);background:var(--pn);border:1px solid var(--bd);border-radius:3px;margin-bottom:16px}
+.kpi>div{padding:12px 16px;border-left:1px solid var(--bd)}.kpi>div:first-child{border-left:0}
+.kpi .l{font-size:11px;color:var(--mu);text-transform:uppercase;letter-spacing:.06em;font-weight:600}.kpi .v{font-size:18px;font-weight:600;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.kpi .s{font-size:12px;color:var(--mu)}
+table.t{width:100%;border-collapse:collapse}table.t th{text-align:left;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mu);padding:8px 14px;border-bottom:1px solid var(--bd);background:var(--th);white-space:nowrap}
+table.t td{padding:8px 14px;border-bottom:1px solid #e8ecf1;vertical-align:middle}table.t tr:last-child td{border-bottom:0}
+table.t tbody tr.sel td{background:#edf3fd}table.t tbody tr.sel td:first-child{box-shadow:inset 3px 0 0 var(--acc)}
+table.t.click tbody tr{cursor:pointer}table.t.click tbody tr:hover td{background:#f4f7fc}
+table.p{width:100%;border-collapse:collapse}table.p td{padding:7px 14px;border-bottom:1px solid #e8ecf1;vertical-align:top}table.p tr:last-child td{border-bottom:0}
+table.p td:first-child{color:var(--mu);width:42%;white-space:nowrap}
+table.p td+td{overflow-wrap:anywhere}
+.lb{display:inline-block;padding:1px 7px;border-radius:3px;font-size:11px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;white-space:nowrap}
+.l-ok{background:var(--okl);color:var(--ok)}.l-wa{background:var(--wal);color:var(--wa)}.l-bad{background:var(--badl);color:var(--bad)}.l-inf{background:var(--infl);color:var(--inf)}.l-neu{background:var(--neul);color:var(--neu)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:30px;padding:0 12px;border-radius:3px;border:1px solid var(--bd2);background:#fff;color:var(--tx);font-family:inherit;font-size:13px;font-weight:500;cursor:pointer;white-space:nowrap}
+.btn:hover{background:#f3f5f8}.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.p{background:var(--acc);border-color:var(--acc);color:#fff}.btn.p:hover{background:var(--acch)}.btn.d{color:var(--bad);border-color:#e7b3ae}.btn.d:hover{background:var(--badl)}.btn.dd{background:var(--bad);border-color:var(--bad);color:#fff}
+.tb{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.sep{width:1px;height:22px;background:var(--bd);margin:0 4px}
+input,select{height:30px;padding:0 8px;border:1px solid var(--bd2);border-radius:3px;background:#fff;color:var(--tx);font-family:inherit;font-size:13px;min-width:0}
+input:focus,select:focus{outline:0;border-color:var(--acc);box-shadow:0 0 0 2px #dbe7fb}input[type=range]{height:auto;padding:0;border:0;box-shadow:none;accent-color:var(--acc)}input[type=checkbox]{height:auto;accent-color:var(--acc)}
+input[type=file]{height:auto;padding:5px;width:100%}
+.mono{font-family:ui-monospace,Consolas,"Courier New",monospace}.mu{color:var(--mu)}.small{font-size:12px}
+.al{display:flex;align-items:center;gap:10px;padding:9px 12px;border:1px solid;border-left-width:3px;border-radius:3px;margin-bottom:12px}.al .btn{margin-left:auto}
+.al.wa{background:#fff8ec;border-color:#f0d4a3;border-left-color:#e39b00;color:#5e3a00}.al.bad{background:#fdf1f0;border-color:#efc0bb;border-left-color:var(--bad);color:#6e1a13}.al.inf{background:#f0f6fd;border-color:#bfd5f2;border-left-color:var(--acc);color:#123f73}
+.bar{height:8px;background:var(--neul);border-radius:2px;overflow:hidden;width:120px;display:inline-block;vertical-align:middle;margin-right:8px}.bar i{display:block;height:100%;background:var(--acc)}
+.bar.unk i{width:100%!important;background:repeating-linear-gradient(45deg,#d9dfe7 0 6px,#eef1f5 6px 12px)}
+.dtl{display:grid;grid-template-columns:minmax(260px,1fr) minmax(280px,1fr);border-top:1px solid var(--bd)}.dtl>div:first-child{border-right:1px solid var(--bd)}
+.big{font-size:22px;font-weight:600}.posrow{display:flex;align-items:center;gap:10px;margin-top:14px}.posrow input[type=range]{flex:1}
+.frm .fr{display:grid;grid-template-columns:300px 1fr;gap:4px 18px;padding:10px 14px;border-bottom:1px solid #e8ecf1;align-items:center}.frm .fr:last-child{border-bottom:0}
+.frm .fl{font-weight:500}.frm .fk{font-size:11px;color:var(--mu);font-family:ui-monospace,Consolas,monospace}.frm .fc{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.frm .fc input,.frm .fc select{width:320px;max-width:100%}.frm .fh{font-size:11px;color:var(--mu)}.frm .fr.dirty{background:#fffbea}
+.qr{width:200px;height:200px;border:1px solid var(--bd);display:block;background:#fff}
+.code{font-family:ui-monospace,Consolas,monospace;font-size:20px;font-weight:600;letter-spacing:.05em}
+ol.st{margin:4px 0 12px;padding-left:20px}ol.st li{margin:3px 0}h3.sh{font-size:12px;margin:0 0 2px}
+pre.con{margin:0;background:#fafbfc;border-bottom:1px solid var(--bd);padding:12px 14px;height:420px;overflow:auto;font-size:12px;line-height:1.5;white-space:pre-wrap;word-break:break-word}
+.prog{height:6px;background:var(--neul);border-radius:2px;overflow:hidden;margin-top:10px;display:none}.prog i{display:block;height:100%;width:0;background:var(--acc)}
+#toasts{position:fixed;right:16px;bottom:16px;display:flex;flex-direction:column;gap:6px;z-index:60}
+.toast{background:#243047;color:#fff;padding:9px 14px;border-radius:3px;font-size:12px;box-shadow:0 4px 14px rgba(0,0,0,.2);max-width:380px;border-left:3px solid var(--acc)}.toast.bad{border-left-color:#ff6b5e}
+.ov{position:fixed;inset:0;background:rgba(15,22,34,.5);display:none;align-items:center;justify-content:center;z-index:70;padding:20px}.ov.on{display:flex}
+.dlg{background:#fff;border-radius:4px;width:100%;max-width:440px;box-shadow:0 18px 40px rgba(0,0,0,.25)}.dlg .ph{border-radius:4px 4px 0 0}.dlg p{margin:0;color:#3d4757}
+.empty{padding:24px;text-align:center;color:var(--mu)}
+#scrim{display:none}
+@media(max-width:900px){#side{transform:translateX(-100%);transition:transform .2s}body.nav #side{transform:none}body.nav #scrim{display:block;position:fixed;inset:0;background:rgba(15,22,34,.4);z-index:25}
+#main{margin-left:0}#menu{display:block}.chips .hide{display:none}.cols,.dtl{grid-template-columns:1fr}.dtl>div:first-child{border-right:0;border-bottom:1px solid var(--bd)}
+.kpi{grid-template-columns:1fr 1fr}.kpi>div:nth-child(3){border-left:0}.kpi>div:nth-child(n+3){border-top:1px solid var(--bd)}.frm .fr{grid-template-columns:1fr}#content{padding:12px}
+table.t .opt,table.t .opt2{display:none}#hdr{padding:0 12px}.tb .sep{display:none}table.t td,table.t th{padding:8px 10px}}
+</style></head><body>
+<aside id="side"><div class="brand"><div class="lg"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M3 10.5 12 4l9 6.5V20H3z"/><path d="M7 20v-7h10v7M7 16h10"/></svg></div>
+<div><b id="sname">Garage Door</b><span>Garage Door Controller</span></div></div>
+<ul id="nav"></ul>
+<div class="sfoot"><div><span>Host</span><b id="f-host">-</b></div><div><span>IP</span><b id="f-ip">-</b></div><div><span>Firmware</span><b id="f-ver">-</b></div></div></aside>
+<div id="scrim" onclick="document.body.classList.remove('nav')"></div>
+<div id="main">
+<header id="hdr"><button id="menu" type="button" onclick="document.body.classList.toggle('nav')" aria-label="Menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1c2432" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div><h1 id="ptitle">Doors</h1></div>
+<div class="chips"><span class="chip" id="c-conn"><i class="wa"></i><span>Connecting</span></span><span class="chip hide" id="c-home"><i class="neu"></i><span>Smart home</span></span><span class="chip hide" id="c-wifi"><i class="neu"></i><span>Wi-Fi</span></span><span class="chip hide" id="c-time">-</span></div></header>
+<div id="content"><div id="alerts"></div>
+<section id="t-doors">
+<div class="kpi"><div><div class="l">Doors</div><div class="v" id="k-doors">-</div><div class="s" id="k-doors2">&nbsp;</div></div><div><div class="l">Smart home</div><div class="v" id="k-home">-</div><div class="s" id="k-home2">&nbsp;</div></div>
+<div><div class="l">Wi-Fi</div><div class="v" id="k-wifi">-</div><div class="s" id="k-wifi2">&nbsp;</div></div><div><div class="l">Uptime</div><div class="v" id="k-up">-</div><div class="s" id="k-up2">&nbsp;</div></div></div>
+<div class="pn"><div class="ph"><h2>Doors</h2><span class="r mu small">Select a door to control it</span></div><div style="overflow-x:auto"><table class="t click"><thead><tr><th>Door</th><th>State</th><th class="opt2">Position</th><th class="opt">Light</th><th class="opt">Remote lock</th><th class="opt">Safety sensor</th><th>Opener link</th><th class="opt">Last event</th></tr></thead><tbody id="dtab"></tbody></table></div></div>
+<div class="pn" id="dpanel"></div>
+</section>
+<section id="t-home"><div class="cols colsw">
+<div class="pn"><div class="ph"><h2>Matter pairing</h2><span class="r" id="h-lb"></span></div>
+<div id="h-off" class="empty" style="display:none">Matter is not running. It starts once the controller is connected to Wi-Fi.</div>
+<div id="h-on"><div class="pb" style="display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start"><img class="qr" id="qr" alt="Pairing QR code"><div style="flex:1;min-width:200px"><div class="mu small">Pairing code</div><div class="code" id="h-code">-</div><div class="mu small" style="margin-top:8px">Scan the QR code or type the pairing code in the app. Adding a second app needs the pairing window open.</div></div></div>
+<table class="p" id="h-tab"></table></div>
+<div class="pf"><button type="button" class="btn d" onclick="unpairAll()">Remove all controllers</button><button type="button" class="btn p" onclick="openWindow()">Open pairing window (15 min)</button></div></div>
+<div class="pn"><div class="ph"><h2>Adding the doors to an app</h2></div><div class="pb">
+<h3 class="sh">Google Home</h3><ol class="st"><li>Phone on the same Wi-Fi as the controller.</li><li>Google Home app: Add, then Device.</li><li>Scan the QR code, or choose to enter the setup code and type the pairing code.</li></ol>
+<h3 class="sh">Apple Home</h3><ol class="st"><li>Home app: +, then Add Accessory.</li><li>Scan the QR code or enter the pairing code; accept the uncertified accessory notice.</li></ol>
+<h3 class="sh">Second app</h3><ol class="st"><li>Open the pairing window on this page.</li><li>Add the doors in the second app the same way. Both apps keep working.</li></ol>
+<div class="mu small">Changing the smart home device type or the number of doors needs a restart and pairing again.</div></div></div>
+<div class="pn"><div class="ph"><h2>MQTT / Home Assistant</h2><span class="r" id="q-lb"></span></div><table class="p" id="q-tab"></table>
+<div class="pf"><button type="button" class="btn" onclick="go('config')">MQTT settings</button><button type="button" class="btn" id="q-rep" onclick="republish()">Send discovery again</button></div></div>
+</div></section>
+<section id="t-config"><div id="setlist"></div></section>
+<section id="t-logs"><div class="pn"><div class="ph"><h2>System log</h2><div class="r">
+<select id="lvl" onchange="drawLogs()"><option value="3">All levels</option><option value="2">Info and above</option><option value="1">Warnings and errors</option><option value="0">Errors only</option></select>
+<input id="lq" placeholder="Filter text" oninput="drawLogs()" style="width:160px">
+<select id="lines" onchange="loadLogs()"><option value="">All lines</option><option>5</option></select>
+<label class="small mu" style="display:flex;align-items:center;gap:4px"><input type="checkbox" id="lauto">Auto</label>
+<button type="button" class="btn" onclick="loadLogs()">Refresh</button><button type="button" class="btn d" onclick="clearLogs()">Erase</button></div></div>
+<div style="overflow-x:auto"><table class="t"><thead><tr><th style="width:100px">Severity</th><th style="width:170px">Time</th><th>Message</th></tr></thead><tbody id="log"></tbody></table></div>
+<div class="pf" style="justify-content:space-between"><span class="mu small" id="lcount"></span><span class="mu small">Stored in flash; at most 10 lines (log.lines), oldest dropped.</span></div></div></section>
+<section id="t-system"><div class="cols colsw">
+<div class="pn"><div class="ph"><h2>System information</h2></div><table class="p" id="sys-tab"></table></div>
+<div class="pn"><div class="ph"><h2>Network</h2></div><table class="p" id="net-tab"></table></div></div>
+<div class="cols colsw">
+<div class="pn"><div class="ph"><h2>Change Wi-Fi network</h2></div><div class="pb frm" style="padding:0">
+<div class="fr"><div class="fl">Network</div><div class="fc"><select id="nets" style="width:240px"><option value="">Choose a network</option></select><button type="button" class="btn" id="scanbtn" onclick="scan()">Scan</button></div></div>
+<div class="fr"><div class="fl">Network name</div><div class="fc"><input id="ssid" autocomplete="off" spellcheck="false"></div></div>
+<div class="fr"><div class="fl">Password</div><div class="fc"><input id="wpass" type="password" autocomplete="new-password"></div></div></div>
+<div class="pf"><button type="button" class="btn p" onclick="saveWifi()">Save and restart</button></div></div>
+<div class="pn"><div class="ph"><h2>Firmware update</h2></div><div class="pb"><div class="mu small" style="margin-bottom:10px">Upload a firmware .bin file. The new version must start, pass the web self test and run Matter within 5 minutes, or the controller returns to the current version automatically.</div>
+<input type="file" id="fw" accept=".bin"><div class="prog" id="prog"><i></i></div><div class="small" id="otamsg" style="margin-top:8px"></div></div>
+<div class="pf"><button type="button" class="btn p" id="otabtn" onclick="ota()">Install update</button></div></div></div>
+<div class="pn"><div class="ph"><h2>Maintenance</h2></div><table class="p"><tr><td>Restart</td><td>Restarts the controller. All settings are kept.</td></tr><tr><td>Factory reset</td><td>Erases every setting (Wi-Fi included) and the smart home pairing. The door rolling codes are kept.</td></tr></table>
+<div class="pf"><button type="button" class="btn d" onclick="factoryReset()">Factory reset</button><button type="button" class="btn" onclick="restart()">Restart</button></div></div>
+</section>
+<section id="t-console"><div class="pn"><div class="ph"><h2>Command console</h2><span class="r mu small">Same commands as the serial port</span></div><pre class="con mono" id="out"></pre>
+<div class="pb tb"><input id="cmd" class="mono" style="flex:1;min-width:200px" placeholder="Command, for example: status" autocomplete="off" spellcheck="false"><button type="button" class="btn p" onclick="runCmd()">Run</button><button type="button" class="btn" onclick="$('out').textContent=''">Clear</button></div>
+<div class="pf" style="justify-content:flex-start" id="quick"></div></div></section>
+</div></div>
+<div id="toasts"></div>
+<div class="ov" id="ov"><div class="dlg"><div class="ph"><h2 id="dt"></h2></div><div class="pb"><p id="dm"></p><input id="dinp" maxlength="24" autocomplete="off" spellcheck="false" style="display:none;width:100%;margin-top:8px"></div><div class="pf"><button type="button" class="btn" id="dno">Cancel</button><button type="button" class="btn p" id="dyes">OK</button></div></div></div>
+<script>
+var IC={doors:'<path d="M3 10.5 12 4l9 6.5V20H3z"/><path d="M7 20v-7h10v7M7 16h10"/>',home:'<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM18 18h3v3h-3z"/>',
+config:'<path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>',logs:'<path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h7M9 7h3"/>',
+system:'<rect x="3" y="4" width="18" height="12" rx="1"/><path d="M8 20h8M12 16v4"/>',console:'<rect x="3" y="4" width="18" height="16" rx="1"/><path d="m7 9 3 3-3 3M12 15h5"/>'};
+var TABS=[['doors','Doors'],['home','Smart Home'],['config','Configuration'],['logs','Logs'],['system','System'],['console','Console']];
+var cur='doors',st=null,busy=false,sel=1,dkey='',drag=0,hist=[],hpos=0,qrKey='',restartUntil=0,needReboot=false,LOGS=[],SET=[],GRP=[];
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function ntpText(n){if(!n||!n.started)return lb('Not started','neu');
+ var t=n.failing?lb('No server answering','bad')+' retrying':n.synced&&n.server?lb(n.role=='backup'?'Backup':'Primary',n.role=='backup'?'wa':'ok')+' '+esc(n.server):lb('Not synced yet','neu');
+ if(n.last)t+=' <span class="mu">last '+esc(n.last)+'</span>';if(n.checking)t+=' <span class="mu">asking '+esc(n.checking)+' now</span>';else if(n.next)t+=' <span class="mu">next '+esc(n.next)+'</span>';return t}
+function lb(t,k){return'<span class="lb l-'+k+'">'+esc(t)+'</span>'}
+function rows(r){return r.map(function(x){return'<tr><td>'+esc(x[0])+'</td><td>'+x[1]+'</td></tr>'}).join('')}
+function chip(id,k,t){var c=$(id);c.innerHTML='<i class="'+k+'"></i><span>'+esc(t)+'</span>'}
+function toast(t,bad){var e=document.createElement('div');e.className='toast'+(bad?' bad':'');e.textContent=t;$('toasts').appendChild(e);setTimeout(function(){e.remove()},bad?6000:3500)}
+function ask(title,msg,ok,danger,val){return new Promise(function(res){$('dt').textContent=title;$('dm').textContent=msg;var y=$('dyes'),ip=$('dinp'),txt=val!==undefined;y.textContent=ok||'OK';y.className='btn '+(danger?'dd':'p');
+ ip.style.display=txt?'':'none';ip.value=txt?val:'';$('ov').className='ov on';if(txt){ip.focus();ip.select()}else y.focus();
+ function done(v){$('ov').className='ov';y.onclick=null;$('dno').onclick=null;ip.onkeydown=null;res(v)}y.onclick=function(){done(txt?ip.value:true)};$('dno').onclick=function(){done(false)};
+ ip.onkeydown=function(e){if(e.key=='Enter')done(ip.value);else if(e.key=='Escape')done(false)}})}
+function api(path,body,type,ms){var o={headers:{'X-Requested-With':'gd'},cache:'no-store'};if(body!==undefined){o.method='POST';o.body=body;o.headers['Content-Type']=type||'application/x-www-form-urlencoded'}
+ var ac=window.AbortController?new AbortController():null,tm=null;if(ac){o.signal=ac.signal;tm=setTimeout(function(){ac.abort()},ms||8000)}
+ return fetch(path,o).then(function(r){clearTimeout(tm);if(r.status==401)throw new Error('Login required: reload the page');if(!r.ok)return r.text().then(function(t){throw new Error(t||('HTTP '+r.status))});return r},
+ function(e){clearTimeout(tm);throw new Error(e.name=='AbortError'?'No answer from the controller':'Controller not reachable')})}
+function form(o){return Object.keys(o).map(function(k){return encodeURIComponent(k)+'='+encodeURIComponent(o[k])}).join('&')}
+function cli(c){return api('/api/cli',c,'text/plain').then(function(r){return r.text()})}
+function first(t){return String(t).split('\n')[0].trim()}
+function sk(s){return{Closed:'ok',Open:'wa',Opening:'inf',Closing:'inf',Stopped:'neu'}[s]||'neu'}
+function ago(s){if(!s)return'-';if(s<60)return s+' s ago';if(s<3600)return Math.floor(s/60)+' min ago';return Math.floor(s/3600)+' h ago'}
+function fmtCode(c){c=String(c||'');return c.length==11?c.slice(0,4)+'-'+c.slice(4,7)+'-'+c.slice(7):(c||'-')}
+function kb(n){return Math.round(n/1024)+' KB'}
+function secs(ms){return ms?(ms/1000).toFixed(1)+' s':'not learned'}
+/* ---------- doors ---------- */
+function posTxt(d){return d.open_pct>=0?(d.open_pct==0?'Closed':d.open_pct==100?'Fully open':d.open_pct+'% open'):'Unknown'}
+function drawTable(list){$('dtab').innerHTML=list.length?list.map(function(d){var n=d.door;
+ if(!d.running)return'<tr data-n="'+n+'"'+(n==sel?' class="sel"':'')+'><td><b>'+esc(d.name)+'</b></td><td>'+(wchk()?lb('Checking wiring','wa'):lb('Driver stopped','bad'))+'</td><td class="opt2">-</td><td class="opt">-</td><td class="opt">-</td><td class="opt">-</td><td>'+lb('Down','bad')+'</td><td class="opt">-</td></tr>';
+ var p=d.open_pct;return'<tr data-n="'+n+'"'+(n==sel?' class="sel"':'')+'><td style="white-space:nowrap"><b>'+esc(d.name)+'</b></td><td>'+lb(d.state,sk(d.state))+(d.warning?' '+lb('Closing '+d.warning_left_s+'s','wa'):'')+'</td>'+
+ '<td class="opt2"><span class="bar'+(p>=0?'':' unk')+'"><i style="width:'+(p>=0?p:0)+'%"></i></span>'+(p>=0?p+'%':'-')+'</td><td class="opt">'+esc(d.light)+'</td><td class="opt">'+esc(d.lock)+'</td>'+
+ '<td class="opt">'+(d.obstruction=='Obstructed'?lb('Obstructed','bad'):esc(d.obstruction))+'</td><td>'+(d.synced?lb('Synced','ok'):lb('No reply ('+d.sync_failures+')','bad'))+'</td><td class="opt">'+ago(d.last_event_s)+'</td></tr>'}).join(''):'<tr><td colspan="8" class="empty">No doors configured.</td></tr>'}
+function wchk(){return !!(st&&st.wiring&&st.wiring.running)}
+function dshell(d){var n=d.door;if(!d.running)return'<div class="ph"><h2>'+esc(d.name)+'</h2><span class="r">'+(wchk()?lb('Checking wiring','wa'):lb('Driver stopped','bad'))+'</span></div><div class="empty">'+(wchk()?'The controller is checking which pins carry each opener line. Door commands are paused for up to about a minute.':'The door driver did not start. Check the wiring and the log.')+'</div>'+wfoot(n)+mfoot(n);
+ return'<div class="ph"><h2 id="x-name"></h2><span class="r" id="x-lb"></span></div><div class="pb tb"><button type="button" class="btn p" onclick="door('+n+',\'open\')">Open</button><button type="button" class="btn p" onclick="door('+n+',\'close\')">Close</button><button type="button" class="btn" onclick="door('+n+',\'stop\')">Stop</button>'+
+ '<span class="sep"></span><button type="button" class="btn" id="x-light"></button><button type="button" class="btn" id="x-lock"></button><span class="sep"></span><button type="button" class="btn" onclick="door('+n+',\'resync\')">Re-sync</button><button type="button" class="btn" id="x-learn"></button></div>'+
+ '<div class="dtl"><div class="pb"><div id="x-al"></div><div class="mu small">Position</div><div class="big" id="x-pos"></div><div class="posrow"><input type="range" min="0" max="100" step="1" id="x-rng" oninput="drag=Date.now();$(\'x-val\').textContent=this.value+\'%\'"><span class="mono" id="x-val" style="width:40px;text-align:right"></span><button type="button" class="btn" onclick="movePos('+n+')">Move</button></div>'+
+ '<div class="mu small" style="margin-top:6px">0% is closed, 100% is fully open. Moves to a position use the learned travel times.</div></div><table class="p" id="x-tab"></table></div>'+wfoot(n)+mfoot(n)}
+function wfoot(n){var two=st&&st.doors&&st.doors.filter(function(x){return x.present}).length>1;
+ return'<div class="pf" style="justify-content:space-between"><span class="mu small" style="align-self:center" id="x-wire'+n+'">'+wtxt(n)+'</span><span class="tb"><select id="x-proto'+n+'" onchange="setProto('+n+',this.value)" title="Opener protocol">'+PROTO.map(function(p){return'<option value="'+p[0]+'">'+p[1]+'</option>'}).join('')+'</select><button type="button" class="btn" onclick="doorRename('+n+')">Rename</button><button type="button" class="btn" onclick="wireCheck()">Check wiring</button>'+(two?'<button type="button" class="btn" onclick="doorSwap()">Swap doors</button>':'')+'</span></div>'}
+var PROTO=[['auto','Protocol: auto'],['v2','Security+ 2.0'],['v1','Security+ 1.0'],['v1panel','Security+ 1.0 + smart panel']];
+function setProto(n,v){var lbl=PROTO.filter(function(p){return p[0]==v})[0][1];
+ ask('Change door '+n+' protocol','Door '+n+' switches to '+lbl+(v=='auto'?' (tries Security+ 1.0 first, then 2.0, and keeps what answers)':'')+'. Its driver restarts and syncs now; door commands work again once it is synced.','Change',false).then(function(y){if(!y){dkey='';poll();return}
+ api('/api/settings',form({name:'door'+n+'.protocol',value:v})).then(function(r){return r.json()}).then(function(j){toast(j.msg,!j.ok);setTimeout(poll,1500)}).catch(function(e){toast(e.message,true)})})}
+function wtxt(n){var w=st&&st.wiring&&st.wiring.doors&&st.wiring.doors[n-1];if(!w)return'Wiring';return'Wiring: TX GPIO'+w.tx+', RX GPIO'+w.rx+(w.rx_inverted?'':' (RX not inverted)')+(w['default']?' (default)':' (corrected)')+(st.wiring.last?'. Last check: '+esc(st.wiring.last):'')}
+function doorRename(n){var nm=(st&&st.doors[n-1]&&st.doors[n-1].name)||('Door '+n);
+ ask('Rename '+nm,'New name for door '+n+' (1 to 24 characters). It is used on this page, in the log and over MQTT. Google Home keeps the name you give the door in the Google Home app.','Rename',false,nm).then(function(v){if(v===false)return;v=v.trim();if(!v){toast('The name cannot be empty',true);return}
+ api('/api/settings',form({name:'door'+n+'.name',value:v})).then(function(r){return r.json()}).then(function(j){toast(j.msg,!j.ok);dkey='';poll()}).catch(function(e){toast(e.message,true)})})}
+function wireCheck(){ask('Check the door wiring','The controller stops the door drivers, sends status requests (never a door, light or lock command) and finds which pins carry each opener line. Swapped lines are corrected and saved. Door commands are paused for up to about a minute.','Check wiring',false).then(function(y){if(!y)return;
+ cli('doors detect').then(function(t){var bad=t.indexOf('error')==0;toast(first(t),bad);setTimeout(poll,800)}).catch(function(e){toast(e.message,true)})})}
+function doorSwap(){ask('Swap door 1 and door 2','Door 1 becomes the opener that is door 2 now, and back. Wiring, client ID, rolling code, protocol, travel times and opener options move with each opener; the door names stay where they are. The controller restarts. Rename the doors afterwards if needed.','Swap and restart',true).then(function(y){if(!y)return;
+ cli('doors swap confirm').then(function(t){var bad=t.indexOf('error')==0;toast(first(t),bad);if(!bad){restartUntil=Date.now()+90000;chip('c-conn','wa','Restarting')}}).catch(function(e){toast(e.message,true)})})}
+function mfoot(n){return'<div class="pf" style="justify-content:space-between"><span class="mu small" style="align-self:center">Maintenance (restarts the controller)</span><span class="tb"><button type="button" class="btn" onclick="doorMaint('+n+',0)">Reset travel times</button><button type="button" class="btn d" onclick="doorMaint('+n+',1)">Re-pair with opener</button></span></div>'}
+function doorMaint(n,rp){var nm=(st&&st.doors[n-1]&&st.doors[n-1].name)||('Door '+n);
+ ask(rp?'Re-pair '+nm+' with the opener':'Reset travel times of '+nm,rp?'Gives the controller a new client ID and resets its rolling code for this door, then restarts. Use it when the opener stops answering. The opener accepts the new ID on the next sync; remotes and keypads are not affected.':'Clears the learned open and close times, then restarts. Afterwards open and close the door fully once, without stopping, so the times are learned again.',rp?'Re-pair and restart':'Reset and restart',rp).then(function(y){if(!y)return;
+ cli('door '+n+(rp?' repair':' reset-times')+' confirm').then(function(t){var bad=t.indexOf('error')==0;toast(first(t),bad);if(!bad){restartUntil=Date.now()+90000;chip('c-conn','wa','Restarting')}}).catch(function(e){toast(e.message,true)})})}
+function fbits(b){var t=[];if(b&32)t.push('obstacle detected');if(b&8)t.push('position failure');if(b&256)t.push('motor jammed');if(b&4)t.push('failed communication');return t.length?t.join(', '):'none'}
+function cerr(b){var n=['physically blocked','blocked by sensor','temperature limited','maintenance required','internal interference'],t=[];for(var i=0;i<n.length;i++)if(b&(1<<i))t.push(n[i]);return t.length?t.join(', '):'none'}
+function sfTxt(n){var m=st&&st.matter,f=m&&m.door_faults&&m.door_faults[n-1];if(!f)return'-';var t;if(f.closure_errors!=null){if(f.closure_errors<0)return'-';t=esc('Closure '+f.closure_state+(m.faults_on?', errors: '+cerr(f.closure_errors):', faults Off'))}else{if(f.reported<0)return'-';t=esc(m.faults_on?fbits(f.reported):'Off')}if(f.test)t+=' '+lb('Test: '+fbits(f.test),'wa');return t}
+function saTxt(n){var m=st&&st.matter,a=m&&m.door_alerts&&m.door_alerts[n-1];if(!a)return'-';if(!a.sensors)return'Off';var t=[];if(a.open)t.push(lb('Left open','wa'));if(a.part)t.push(lb('Part open','wa'));var s=t.length?t.join(' '):'None';if(a.test)s+=' '+lb('Test','wa');return s}
+function dfill(d){var we=$('x-wire'+d.door);if(we)we.innerHTML=wtxt(d.door);var ps=$('x-proto'+d.door);if(ps&&document.activeElement!==ps&&d.protocol_setting)ps.value=d.protocol_setting;if(!d.running)return;var n=d.door,p=d.open_pct;$('x-name').textContent=d.name;$('x-lb').innerHTML=d.synced?lb(d.state,sk(d.state)):lb('No reply from opener','bad');
+ var a='';if(d.warning)a+='<div class="al wa">Closing in '+d.warning_left_s+' s. The opener light is flashing.<button type="button" class="btn" onclick="door('+n+',\'stop\')">Cancel</button></div>';
+ if(d.obstruction=='Obstructed')a+='<div class="al bad">Obstruction detected by the safety sensors.</div>';
+ var al=d.alerts||[],mins=Math.floor((d.state_s||0)/60);
+ if(al.indexOf('open_long')>=0)a+='<div class="al wa">Open for '+mins+' min.</div>';
+ if(al.indexOf('stopped_long')>=0)a+='<div class="al wa">Stopped part way for '+mins+' min.</div>';
+ if(al.indexOf('not_finished')>=0)a+='<div class="al bad">The door was still reported moving after twice its travel time.</div>';
+ if(al.indexOf('no_motion')>=0)a+='<div class="al bad">The door did not move after the last command.</div>';
+ if(!d.synced)a+=d.silent?'<div class="al bad">No answer from the opener after '+d.sync_failures+' attempts, so the controller stopped sending to it (a wrong protocol can make an opener move). Check the protocol and wiring, then press Re-sync.</div>':'<div class="al bad">No answer from the opener yet ('+d.sync_failures+' attempts). Door commands are refused until it is synced.</div>';
+ $('x-al').innerHTML=a;$('x-pos').textContent=d.synced?posTxt(d):'Unknown';if(Date.now()-drag>15000){$('x-rng').value=p>=0?p:0;$('x-val').textContent=(p>=0?p:0)+'%'}
+ var on=d.light=='On',lk=d.lock=='Locked',la=d.learn=='Active';$('x-light').textContent=on?'Light off':'Light on';$('x-light').onclick=function(){door(n,on?'light-off':'light-on')};
+ $('x-lock').textContent=lk?'Unlock remotes':'Lock remotes';$('x-lock').onclick=function(){door(n,lk?'unlock':'lock')};$('x-learn').textContent=la?'Stop learn mode':'Learn remotes';$('x-learn').onclick=function(){door(n,la?'learn-off':'learn-on')};
+ $('x-tab').innerHTML=rows([['Protocol',esc(d.protocol)+' ('+esc(d.protocol_setting=='auto'?(d.auto_found?'auto, found '+d.auto_found:'auto, detecting'):'set to '+d.protocol_setting)+')'],['Light',esc(d.light)],['Remote lock',esc(d.lock)],['Motion',esc(d.motion)],['Motor',esc(d.motor)],['Safety sensor',esc(d.obstruction)],['Smart home alerts',saTxt(n)],['Smart home faults',sfTxt(n)],['Learn mode',esc(d.learn)],
+ ['Openings',esc(d.openings)],['Travel time open',secs(d.open_ms)],['Travel time close',secs(d.close_ms)],['Client ID','<span class="mono">'+esc(d.client_id)+'</span>'],['Sync failures',esc(d.sync_failures)],['Last event',ago(d.last_event_s)]])}
+function renderDoors(all){var list=all.filter(function(d){return d.present});if(list.length&&!list.some(function(d){return d.door==sel}))sel=list[0].door;drawTable(list);
+ var d=list.filter(function(x){return x.door==sel})[0];var key=d?sel+(d.running?'r':'x')+(wchk()?'w':''):'';if(key!=dkey){dkey=key;drag=0;$('dpanel').innerHTML=d?dshell(d):'';$('dpanel').style.display=d?'':'none'}if(d)dfill(d);
+ var c={};list.forEach(function(x){var s=x.running&&x.synced?x.state:'Unknown';c[s]=(c[s]||0)+1});var closed=c.Closed||0;
+ $('k-doors').textContent=closed+' of '+list.length+' closed';$('k-doors2').textContent=Object.keys(c).filter(function(k){return k!='Closed'}).map(function(k){return c[k]+' '+k.toLowerCase()}).join(', ')||'all closed'}
+function movePos(n){door(n,'move',$('x-rng').value);setTimeout(function(){drag=0},1500)}
+function door(n,cmd,pct){var b={door:n,cmd:cmd};if(pct!==undefined)b.pct=pct;api('/api/door',form(b)).then(function(r){return r.json()}).then(function(j){toast(j.msg,!j.ok);setTimeout(poll,400)}).catch(function(e){toast(e.message,true)})}
+$('dtab').addEventListener('click',function(e){var tr=e.target.closest('tr[data-n]');if(!tr)return;sel=+tr.getAttribute('data-n');if(st)render(st)});
+/* ---------- status ---------- */
+function poll(){if(busy)return;busy=true;api('/api/status',undefined,undefined,5000).then(function(r){return r.json()}).then(function(s){busy=false;st=s;restartUntil=0;chip('c-conn','','Online');render(s)}).catch(function(e){busy=false;
+ if(restartUntil&&Date.now()<restartUntil)chip('c-conn','wa','Restarting');else chip('c-conn','bad',e.message)})}
+function render(s){var w=s.wifi,m=s.matter,h=s.health;$('sname').textContent=s.name;drawMqtt(s.mqtt);document.title=s.name+' - '+TT[cur];
+ $('f-host').textContent=w.hostname;$('f-ip').textContent=w.ip||'-';$('f-ver').textContent=h.version;
+ chip('c-home',!m.running?'neu':m.paired?(m.online?'':'wa'):'wa',!m.running?'Matter off':m.paired?(m.online?'Paired':'Paired, no session'):'Not paired');
+ chip('c-wifi',w.connected?'':'bad',w.connected?w.ssid+' '+w.rssi+' dBm':'Wi-Fi down');$('c-time').textContent=s.time;
+ renderDoors(s.doors);
+ $('k-home').textContent=!m.running?'Off':m.paired?'Paired':'Not paired';$('k-home2').textContent=m.running?m.controllers+' controller'+(m.controllers==1?'':'s')+(m.window_open?', window open':''):'needs Wi-Fi';
+ $('k-wifi').textContent=w.connected?w.rssi+' dBm':'Down';$('k-wifi2').textContent=w.connected?w.ssid+', ch '+w.channel:'not connected';
+ $('k-up').textContent=h.uptime;$('k-up2').textContent='last restart: '+h.reset_reason;
+ var al='',rc=h.recovery||{};if(rc.safe)al+='<div class="al bad">Safe mode: the controller restarted '+esc(rc.count)+' times in a row without staying up, so door control, the smart home and MQTT are off. Settings and firmware update work. To leave, cycle the power or restart normally.<button type="button" class="btn" onclick="leaveSafe()">Restart normally</button></div>';
+ if(h.ota_verifying)al+='<div class="al inf">New firmware is being verified. It is kept automatically once all checks pass.</div>';
+ if(!h.log_flash_ok)al+='<div class="al bad">Log storage is not available. Check the partition table.</div>';
+ if(m.running&&!m.paired&&cur!='home')al+='<div class="al wa">The doors are not added to Google Home or Apple Home yet.<button type="button" class="btn" onclick="go(\'home\')">Pair now</button></div>';
+ if(needReboot)al+='<div class="al inf">Saved settings that need a restart are waiting.<button type="button" class="btn" onclick="restart()">Restart now</button></div>';
+ $('alerts').innerHTML=al;
+ $('h-off').style.display=m.running?'none':'';$('h-on').style.display=m.running?'':'none';$('h-lb').innerHTML=m.running?(m.paired?lb('Paired','ok'):lb('Not paired','wa')):lb('Not running','neu');
+ if(m.running){$('h-code').textContent=fmtCode(m.code);var qk=m.qr_payload||'';if(qk!=qrKey){qrKey=qk;$('qr').src='/api/qr.svg?k='+encodeURIComponent(qk)}
+  $('h-tab').innerHTML=rows([['Status',m.paired?lb('Paired','ok'):lb('Not paired','wa')],['Pairing window',m.window_open?lb('Open','inf'):lb('Closed','neu')],['Controllers',esc(m.controllers)],['Session',m.online?lb('Online','ok'):lb('None','neu')],['Device type',esc(m.type)],['Setup payload','<span class="mono">'+esc(m.qr_payload)+'</span>']])}
+ $('sys-tab').innerHTML=rows([['Device name',esc(s.name)],['Firmware',esc(h.version)],['Running slot',esc(h.partition)],['Uptime',esc(h.uptime)],['Last restart',esc(h.reset_reason)],['Local time',esc(s.time)],['Time source',ntpText(s.ntp)],
+ ['Free memory',kb(h.heap_free)+' (lowest '+kb(h.heap_min)+')'],['Largest free block',kb(h.heap_max_block)],['Data memory',h.ram8_free!=null?kb(h.ram8_free)+' (lowest '+kb(h.ram8_min)+', largest block '+kb(h.ram8_max_block)+')':'-'],['Log storage',h.log_flash_ok?lb('OK','ok'):lb('Error','bad')],['Firmware check',h.ota_verifying?lb('Verifying','inf'):lb('Verified','ok')],['Mode',rc.safe?lb('Safe mode','bad'):lb('Normal','ok')],['Unstable restarts',rc.count!=null?esc(rc.count+' of '+rc.threshold):'-'],['This start',esc(rc.boot||'-')],['Saved crash',rc.crash?'<span class="mono">'+esc(rc.crash)+'</span>':'None']]);
+ var n=s.net||{};
+ $('net-tab').innerHTML=rows([['Status',w.connected?lb('Connected','ok'):lb('Not connected','bad')],['Network',esc(w.ssid||'-')],['IP address',esc(w.ip||'-')],['Signal',w.connected?esc(w.rssi)+' dBm':'-'],['Channel',w.connected?esc(w.channel):'-'],
+ ['Access point','<span class="mono">'+esc(w.bssid||'-')+'</span>'+(w.locked?' '+lb('Locked','inf'):'')],['Pinned access point',w.pinned?'<span class="mono">'+esc(w.pinned)+'</span>'+(n.pin_fallback?' '+lb('Not reachable','wa'):''):'None'],
+ ['Power save',w.connected?esc(w.power_save):'-'],['Network check',n.check?esc((n.target||'gateway')+', '+n.ok+' passed, '+n.failed+' failed, '+n.reconnects+' reconnects'):'Off'],
+ ['Roaming',n.roam?esc('On, '+n.roams+' moves'):'Off'],['Connections since restart',esc(w.connects)],['Hostname',esc(w.hostname)],['mDNS name',w.mdns?esc(w.mdns.name)+' '+(w.mdns.active?lb('Active','ok'):lb(w.mdns.state,'wa')):'-'],['Matter mDNS name',w.mdns&&w.mdns.matter_host?'<span class="mono">'+esc(w.mdns.matter_host)+'</span>':'-'],['MAC address','<span class="mono">'+esc(w.mac)+'</span>'],['Setup portal',w.portal?lb('Open','wa'):'Closed']])}
+/* ---------- smart home ---------- */
+function drawMqtt(q){if(!q)return;var on=q.enabled,st=q.state;
+ $('q-lb').innerHTML=!on?lb('Off','neu'):st=='connected'?lb('Connected','ok'):lb(st=='retrying'?'Not connected':st,'wa');
+ $('q-rep').disabled=st!='connected';
+ $('q-tab').innerHTML=on?rows([['Broker',esc(q.host?q.host+':'+q.port:'not set')],['Topic','<span class="mono">'+esc(q.topic)+'</span>'],['Client ID','<span class="mono">'+esc(q.client_id)+'</span>'],
+ ['Home Assistant discovery',q.discovery?'On':'Off'],['Commands',q.control?'Accepted':'Report only'],['Connected for',st=='connected'?esc(dur(q.up_s)):'-'],['Messages',esc(q.sent+' sent, '+q.received+' received')],['Last error',q.error?esc(q.error):'-']])
+ :rows([['Status','Turned off. Set mqtt.enable and mqtt.host under Configuration to connect to a broker such as the Home Assistant Mosquitto add-on.']])}
+function dur(x){x=+x||0;var d=Math.floor(x/86400),h=Math.floor(x%86400/3600),m=Math.floor(x%3600/60);return(d?d+'d ':'')+(h?h+'h ':'')+m+'m'}
+function republish(){cli('mqtt republish').then(function(t){toast(first(t))}).catch(function(e){toast(e.message,true)})}
+function openWindow(){cli('matter window 900').then(function(t){toast(first(t));poll()}).catch(function(e){toast(e.message,true)})}
+function unpairAll(){ask('Remove all controllers','The doors are removed from Google Home, Apple Home and every other app. You will need to pair again.','Remove all',true).then(function(y){if(!y)return;
+ cli('matter unpair confirm').then(function(t){toast(first(t));qrKey='';poll()}).catch(function(e){toast(e.message,true)})})}
+/* ---------- configuration ---------- */
+var GROUPS=[['General',/^(device\.name|hostname|doors|doors\.autowire)$/],['Wi-Fi',/^wifi\./],['Web access',/^web\./],['Time',/^(ntp\.|tz$)/],['Logging',/^log\./],['Smart home',/^matter\./],['Door alerts',/^alert\./],['MQTT',/^mqtt\./],['Close warning',/^warn\./],['Door 1',/^door1\./],['Door 2',/^door2\./]];
+function loadSettings(){api('/api/settings').then(function(r){return r.json()}).then(function(list){SET=list;GRP=[];var used={};
+ GROUPS.forEach(function(g){var ix=[];list.forEach(function(x,i){if(!used[i]&&g[1].test(x.name)){used[i]=1;ix.push(i)}});if(ix.length)GRP.push([g[0],ix])});
+ var rest=[];list.forEach(function(x,i){if(!used[i])rest.push(i)});if(rest.length)GRP.push(['Other',rest]);
+ $('setlist').innerHTML=GRP.map(function(g,gi){return'<div class="pn"><div class="ph"><h2>'+esc(g[0])+'</h2></div><div class="frm">'+g[1].map(frow).join('')+'</div><div class="pf"><button type="button" class="btn" id="gr'+gi+'" disabled onclick="revert('+gi+')">Revert</button><button type="button" class="btn p" id="ga'+gi+'" disabled onclick="applyGroup('+gi+')">Apply</button></div></div>'}).join('')})
+ .catch(function(e){$('setlist').innerHTML='<div class="pn"><div class="empty">'+esc(e.message)+'</div></div>'})}
+function frow(i){var x=SET[i],inp,extra='';
+ if(x.type=='bool')inp='<select id="s'+i+'" onchange="chg('+i+')"><option value="on"'+(x.value=='on'?' selected':'')+'>On</option><option value="off"'+(x.value=='off'?' selected':'')+'>Off</option></select>';
+ else if(x.type=='enum')inp='<select id="s'+i+'" onchange="chg('+i+')">'+x.options.map(function(o){return'<option'+(o==x.value?' selected':'')+'>'+esc(o)+'</option>'}).join('')+'</select>';
+ else if(x.type=='secret'){inp='<input id="s'+i+'" type="password" autocomplete="new-password" placeholder="'+(x.value=='(set)'?'Enter a new value to change it':'Not set')+'" oninput="chg('+i+')">';
+  extra=(x.value=='(set)'?lb('Set','ok')+' <button type="button" class="btn d" onclick="clearSecret('+i+')">Clear</button>':lb('Not set','neu'))}
+ else inp='<input id="s'+i+'" value="'+esc(x.value)+'" oninput="chg('+i+')"'+(x.type=='int'?' inputmode="numeric"':'')+' spellcheck="false">';
+ return'<div class="fr" id="fr'+i+'"><div><div class="fl">'+esc(x.help)+'</div><div class="fk">'+esc(x.name)+'</div></div><div><div class="fc">'+inp+extra+'</div><div class="fh">'+esc(x.range)+(x.reboot?' - restart required':'')+'</div></div></div>'}
+function isDirty(i){var x=SET[i],v=$('s'+i).value;return x.type=='secret'?v!='':v!=x.value}
+function chg(i){$('fr'+i).className='fr'+(isDirty(i)?' dirty':'');GRP.forEach(function(g,gi){if(g[1].indexOf(i)>=0){var d=g[1].some(isDirty);$('ga'+gi).disabled=!d;$('gr'+gi).disabled=!d}})}
+function revert(gi){GRP[gi][1].forEach(function(i){var x=SET[i];$('s'+i).value=x.type=='secret'?'':x.value;chg(i)})}
+function post(i,v){var x=SET[i];return api('/api/settings',form({name:x.name,value:v})).then(function(r){return r.json()}).then(function(j){if(j.ok&&x.reboot)needReboot=true;return j},function(e){return{ok:false,msg:x.name+': '+e.message}})}
+function applyGroup(gi){var ix=GRP[gi][1].filter(isDirty),res=[];$('ga'+gi).disabled=true;
+ ix.reduce(function(p,i){return p.then(function(){return post(i,$('s'+i).value).then(function(j){res.push(j)})})},Promise.resolve()).then(function(){
+ var bad=res.filter(function(j){return!j.ok});if(bad.length)bad.forEach(function(j){toast(j.msg,true)});else toast(res.length==1?res[0].msg:res.length+' settings saved');loadSettings();poll()})}
+function clearSecret(i){var x=SET[i];ask('Clear '+x.name,x.help,'Clear',true).then(function(y){if(!y)return;post(i,'').then(function(j){toast(j.msg,!j.ok);loadSettings();poll()})})}
+/* ---------- logs ---------- */
+var LV={E:['Error','bad',0],W:['Warning','wa',1],I:['Info','inf',2],D:['Debug','neu',3]};
+function loadLogs(){var n=$('lines').value;api('/api/log'+(n?'?lines='+n:'')).then(function(r){return r.json()}).then(function(l){LOGS=l;drawLogs()}).catch(function(e){toast(e.message,true)})}
+function drawLogs(){var mx=+$('lvl').value,q=$('lq').value.toLowerCase();var l=LOGS.filter(function(x){var v=LV[x.l]||['?','neu',3];return v[2]<=mx&&(!q||x.m.toLowerCase().indexOf(q)>=0)});
+ $('log').innerHTML=l.length?l.map(function(x){var v=LV[x.l]||[x.l,'neu'];return'<tr><td>'+lb(v[0],v[1])+'</td><td class="mono small" style="white-space:nowrap">'+esc(x.t)+'</td><td style="word-break:break-word">'+esc(x.m)+'</td></tr>'}).join(''):'<tr><td colspan="3" class="empty">'+(LOGS.length?'No lines match the filter.':'The log is empty.')+'</td></tr>';
+ $('lcount').textContent=l.length+' of '+LOGS.length+' lines'}
+function clearLogs(){ask('Erase the log','All stored log lines are deleted.','Erase',true).then(function(y){if(y)cli('clear logs').then(function(t){toast(first(t));loadLogs()}).catch(function(e){toast(e.message,true)})})}
+/* ---------- system ---------- */
+function scan(){var b=$('scanbtn');b.disabled=true;b.textContent='Scanning';api('/api/scan').then(function(r){return r.json()}).then(function(j){if(j.scanning){setTimeout(scan,1500);return}
+ b.disabled=false;b.textContent='Scan';var seen={};var nets=j.networks.filter(function(n){if(!n.ssid||seen[n.ssid])return false;seen[n.ssid]=1;return true});
+ $('nets').innerHTML='<option value="">'+nets.length+' networks found</option>'+nets.map(function(n){return'<option value="'+esc(n.ssid)+'">'+esc(n.ssid)+' ('+n.rssi+' dBm'+(n.open?', open':'')+')</option>'}).join('')})
+ .catch(function(e){b.disabled=false;b.textContent='Scan';toast(e.message,true)})}
+function saveWifi(){var s=$('ssid').value.trim();if(!s){toast('Enter or choose a network name',true);return}ask('Change Wi-Fi network','The controller restarts and joins "'+s+'". If it cannot connect it opens its setup portal after the time set in wifi.portal_after.','Save and restart',false).then(function(y){if(!y)return;
+ api('/api/wifi',form({ssid:s,pass:$('wpass').value})).then(function(r){return r.text()}).then(function(t){toast(t);restartUntil=Date.now()+120000}).catch(function(e){toast(e.message,true)})})}
+function leaveSafe(){ask('Leave safe mode','The controller restarts with door control and the smart home on. If it keeps restarting it goes back to safe mode by itself.','Restart normally',false).then(function(y){if(!y)return;
+ cli('recovery normal').then(function(t){var bad=t.indexOf('error')==0;toast(first(t),bad);if(!bad){restartUntil=Date.now()+90000;chip('c-conn','wa','Restarting')}}).catch(function(e){toast(e.message,true)})})}
+function restart(){ask('Restart the controller','Door control and smart home are unavailable for about 30 seconds.','Restart',false).then(function(y){if(!y)return;
+ cli('reboot').then(function(){toast('Restarting');needReboot=false;restartUntil=Date.now()+90000;chip('c-conn','wa','Restarting')}).catch(function(e){toast(e.message,true)})})}
+function factoryReset(){ask('Factory reset','Erases all settings including Wi-Fi and removes the smart home pairing. The controller then opens its Wi-Fi setup portal. This cannot be undone.','Factory reset',true).then(function(y){if(!y)return;
+ cli('factory-reset confirm').then(function(t){toast(first(t));restartUntil=Date.now()+90000}).catch(function(e){toast(e.message,true)})})}
+function ota(){var f=$('fw').files[0];if(!f){toast('Choose a firmware .bin file first',true);return}var b=$('otabtn'),p=$('prog'),m=$('otamsg');
+ ask('Install firmware',f.name+', '+kb(f.size)+'. The controller restarts into the new firmware when the upload completes.','Install',false).then(function(y){if(!y)return;
+ b.disabled=true;p.style.display='block';p.firstChild.style.width='0';m.textContent='Uploading';var x=new XMLHttpRequest();x.open('POST','/api/ota');x.setRequestHeader('X-Requested-With','gd');x.setRequestHeader('Content-Type','application/octet-stream');
+ x.upload.onprogress=function(e){if(e.lengthComputable){var q=Math.round(e.loaded*100/e.total);p.firstChild.style.width=q+'%';m.textContent=q<100?'Uploading '+q+'%':'Writing to flash'}};
+ x.onload=function(){b.disabled=false;if(x.status==200){m.textContent=x.responseText;restartUntil=Date.now()+180000;chip('c-conn','wa','Restarting')}else{p.style.display='none';m.textContent='';toast(x.responseText||('Update failed: HTTP '+x.status),true)}};
+ x.onerror=function(){b.disabled=false;p.style.display='none';m.textContent='';toast('Upload failed: connection lost',true)};x.send(f)})}
+/* ---------- console ---------- */
+function runCmd(c){c=(c||$('cmd').value).trim();if(!c)return;if(hist[hist.length-1]!=c)hist.push(c);if(hist.length>30)hist.shift();hpos=hist.length;var o=$('out');
+ o.textContent+='> '+c+'\n';$('cmd').value='';cli(c).then(function(t){o.textContent+=t+(t.slice(-1)=='\n'?'':'\n');o.scrollTop=o.scrollHeight}).catch(function(e){o.textContent+='error: '+e.message+'\n';o.scrollTop=o.scrollHeight})}
+/* ---------- shell ---------- */
+var TT={};TABS.forEach(function(x){TT[x[0]]=x[1]});
+function go(t){location.hash=t}
+function show(t){cur=t;TABS.forEach(function(x){$('t-'+x[0]).className=x[0]==t?'on':'';$('n-'+x[0]).className=x[0]==t?'on':''});$('ptitle').textContent=TT[t];document.body.classList.remove('nav');
+ if(st)render(st);if(t=='config')loadSettings();if(t=='logs')loadLogs();if(t=='console')$('cmd').focus()}
+$('nav').innerHTML=TABS.map(function(x){return'<li><a href="#'+x[0]+'" id="n-'+x[0]+'"><svg viewBox="0 0 24 24">'+IC[x[0]]+'</svg>'+x[1]+'</a></li>'}).join('');
+$('quick').innerHTML=['status','help','show logs','ntp','sys','matter','wifi'].map(function(c){return'<button type="button" class="btn" onclick="runCmd(\''+c+'\')">'+c+'</button>'}).join('');
+$('cmd').addEventListener('keydown',function(e){if(e.key=='Enter'){runCmd()}else if(e.key=='ArrowUp'){if(hpos>0){hpos--;this.value=hist[hpos]}e.preventDefault()}else if(e.key=='ArrowDown'){if(hpos<hist.length-1){hpos++;this.value=hist[hpos]}else{hpos=hist.length;this.value=''}e.preventDefault()}});
+$('nets').addEventListener('change',function(){if(this.value)$('ssid').value=this.value});
+document.addEventListener('keydown',function(e){if(e.key=='Escape'&&$('ov').className=='ov on')$('dno').click()});
+function route(){var t=(location.hash||'').slice(1);show(TT[t]?t:'doors')}
+window.addEventListener('hashchange',route);route();poll();
+var tick=0;setInterval(function(){if(document.hidden)return;tick++;if(cur!='console'&&cur!='config')poll();if(cur=='logs'&&$('lauto').checked&&tick%3==0)loadLogs()},2000);
+document.addEventListener('visibilitychange',function(){if(!document.hidden)poll()});
+</script></body></html>
