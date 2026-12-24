@@ -1,0 +1,9 @@
+References,Quantity,Value,Description
+"R1, R7",2,47k,"Resistor 1/4 W, axial, 10.16 mm lead spacing"
+"R2, R3, R4, R8, R9, R10",6,10k,"Resistor 1/4 W, axial, 10.16 mm lead spacing"
+"R5, R6, R11, R12",4,1k,"Resistor 1/4 W, axial, 10.16 mm lead spacing"
+"Q1, Q3",2,2N3904,"NPN transistor, TO-92, legs E B C"
+"Q2, Q4",2,2N2222,"NPN transistor, TO-92, legs E B C (not P2N2222A, its legs are C B E)"
+"J1, J2",2,2-way screw terminal,"5.08 mm pitch"
+J3,1,6-pin header,"2.54 mm pitch, or solder the wires"
+"H1, H2",2,Screw,"Fits the posts of the box, 3.2 mm hole"
