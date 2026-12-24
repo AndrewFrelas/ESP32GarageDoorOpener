@@ -104,6 +104,8 @@ Both directions come out inverted. The firmware already expects that, so there's
 
 ## Building the board
 
+> **Note:** The perfboard version looks easy, but it's cramped and tight. If you're not comfortable with perfboard, maybe try the [PCB version](#theres-a-pcb-version-too-but-its-untested) instead. It's untested so far though, because I used a perfboard.
+
 ![Perfboard layout for both doors](docs/board-layout.svg)
 
 You're looking at the component side. Columns run from 24 on the left to 1 on the right, and rows from A at the top to J at the bottom, same as the print on my board. If yours is numbered differently, go by the picture. When you flip the board over to solder, everything is mirrored.
