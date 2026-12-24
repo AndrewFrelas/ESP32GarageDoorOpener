@@ -349,7 +349,7 @@ The web page also has steps for Apple Home, but I haven't tried that one.
 | `docs/` | The schematic and the board layout |
 | `PCB_Layout/` | A PCB version of the board, not tested yet. KiCad project, finished Gerber files and parts list |
 
-This is my working firmware merged into one file so it's easier to read. Please note I have only tested the merged version on a spare board on my desk, and my own doors still run the version right before it, which has the same door code split over several files.
+This is my working firmware merged into one file so it's easier to read. Please note the merged version has not been tested on a real garage door or with Google Home. It was only run on a spare ESP32 with no opener connected, to check that it starts, that the web page works and that it updates over Wi-Fi. My own doors still run the version from before the merge, which has the same door code split over several files.
 
 ## Safety
 
