@@ -1,0 +1,207 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 1235" role="img" aria-label="Schematic of both doors: per door a receive stage with a 2N3904 and a transmit stage with a 2N2222" font-family="Arial,Helvetica,sans-serif">
+<rect width="1100" height="1235" fill="#fff"/>
+<rect x="920" y="40" width="160" height="1130" rx="8" fill="#fff" stroke="#111" stroke-width="2.2"/>
+<text x="1000" y="26" font-size="16" fill="#111" text-anchor="middle" font-weight="600">ESP32 WROOM</text>
+<rect x="20" y="40" width="150" height="520" rx="8" fill="#fff" stroke="#111" stroke-width="2.2"/>
+<text x="95" y="26" font-size="16" fill="#111" text-anchor="middle" font-weight="600">Door 1 opener</text>
+<text x="95" y="68" font-size="12" fill="#555" text-anchor="middle">wall button terminals</text>
+<text x="95" y="300" font-size="12" fill="#555" text-anchor="middle">the existing wall</text>
+<text x="95" y="317" font-size="12" fill="#555" text-anchor="middle">button stays</text>
+<text x="95" y="334" font-size="12" fill="#555" text-anchor="middle">connected here</text>
+<text x="158" y="155" font-size="15" fill="#d1242f" text-anchor="end" font-weight="600">RED</text>
+<rect x="162" y="142" width="16" height="16" fill="#d1242f"/>
+<polyline points="178,150 300,150" fill="none" stroke="#d1242f" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="240" cy="150" r="5" fill="#d1242f"/>
+<polyline points="240,150 240,322 414,322" fill="none" stroke="#d1242f" stroke-width="3" stroke-linejoin="round"/>
+<text x="300" y="66" font-size="17" fill="#111" text-anchor="start" font-weight="600">Door 1 receive</text>
+<text x="300" y="85" font-size="12" fill="#555" text-anchor="start">listens to the red wire</text>
+<rect x="300" y="140" width="70" height="20" rx="0" fill="#fff" stroke="#111" stroke-width="2.2"/>
+<text x="335" y="130" font-size="15" fill="#111" text-anchor="middle" font-weight="600">47k</text>
+<polyline points="370,150 480,150" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="425" cy="150" r="5" fill="#111"/>
+<text x="468" y="142" font-size="12" fill="#555" text-anchor="end">B</text>
+<polyline points="425,150 425,175" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<rect x="415" y="175" width="20" height="60" rx="0" fill="#fff" stroke="#111" stroke-width="2.2"/>
+<polyline points="425,235 425,255" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="409,255 441,255" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="415,261 435,261" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="421,267 429,267" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="443" y="210" font-size="15" fill="#111" text-anchor="start" font-weight="600">10k</text>
+<circle cx="488" cy="150" r="30" fill="#fff" stroke="#111" stroke-width="2.2"/>
+<polyline points="480,132 480,168" fill="none" stroke="#111" stroke-width="4" stroke-linejoin="round"/>
+<polyline points="480,142 504,126" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="504,126 504,106" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="480,158 504,174" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="504,174 504,194" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<polygon points="502.3,172.9 489.3,170.8 495.4,161.7" fill="#111"/>
+<text x="512" y="118" font-size="12" fill="#555" text-anchor="start">C</text>
+<text x="512" y="192" font-size="12" fill="#555" text-anchor="start">E</text>
+<polyline points="504,106 504,106 920,106" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="504,194 504,255" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="488,255 520,255" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="494,261 514,261" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="500,267 508,267" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="530" y="148" font-size="15" fill="#111" text-anchor="start" font-weight="600">Q1</text>
+<text x="530" y="166" font-size="13" fill="#555" text-anchor="start">2N3904</text>
+<rect x="670" y="50" width="70" height="20" rx="0" fill="#fff" stroke="#111" stroke-width="2.2"/>
+<polyline points="670,60 640,60 640,106" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="640" cy="106" r="5" fill="#111"/>
+<text x="705" y="42" font-size="15" fill="#111" text-anchor="middle" font-weight="600">10k pull-up</text>
+<polyline points="740,60 920,60" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="932" y="65" font-size="15" fill="#111" text-anchor="start" font-weight="600">3V3</text>
+<text x="932" y="105" font-size="15" fill="#111" text-anchor="start" font-weight="600">GPIO34</text>
+<text x="932" y="121" font-size="12" fill="#555" text-anchor="start">door 1 RX</text>
+<text x="300" y="392" font-size="17" fill="#111" text-anchor="start" font-weight="600">Door 1</text>
+<text x="300" y="412" font-size="17" fill="#111" text-anchor="start" font-weight="600">transmit</text>
+<text x="300" y="431" font-size="12" fill="#555" text-anchor="start">pulls the red wire</text>
+<text x="300" y="446" font-size="12" fill="#555" text-anchor="start">to ground</text>
+<circle cx="430" cy="410" r="30" fill="#fff" stroke="#111" stroke-width="2.2"/>
+<polyline points="438,392 438,428" fill="none" stroke="#111" stroke-width="4" stroke-linejoin="round"/>
+<polyline points="438,402 414,386" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="414,386 414,366" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="438,418 414,434" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="414,434 414,454" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<polygon points="415.7,432.9 422.6,421.7 428.7,430.8" fill="#111"/>
+<text x="406" y="378" font-size="12" fill="#555" text-anchor="end">C</text>
+<text x="406" y="452" font-size="12" fill="#555" text-anchor="end">E</text>
+<polyline points="414,366 414,322" fill="none" stroke="#d1242f" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="414,454 414,530" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="414" cy="530" r="5" fill="#111"/>
+<text x="462" y="460" font-size="15" fill="#111" text-anchor="start" font-weight="600">Q2</text>
+<text x="462" y="478" font-size="13" fill="#555" text-anchor="start">2N2222</text>
+<polyline points="438,410 660,410" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="480" y="402" font-size="12" fill="#555" text-anchor="start">B</text>
+<circle cx="580" cy="410" r="5" fill="#111"/>
+<polyline points="580,410 580,440" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<rect x="570" y="440" width="20" height="60" rx="0" fill="#fff" stroke="#111" stroke-width="2.2"/>
+<polyline points="580,500 580,530" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="580" cy="530" r="5" fill="#111"/>
+<text x="598" y="476" font-size="15" fill="#111" text-anchor="start" font-weight="600">10k</text>
+<circle cx="660" cy="410" r="5" fill="#111"/>
+<polyline points="660,385 660,435" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="660,385 690,385" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<rect x="690" y="375" width="70" height="20" rx="0" fill="#fff" stroke="#111" stroke-width="2.2"/>
+<polyline points="760,385 800,385" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="660,435 690,435" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<rect x="690" y="425" width="70" height="20" rx="0" fill="#fff" stroke="#111" stroke-width="2.2"/>
+<polyline points="760,435 800,435" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="800,385 800,435" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="800" cy="410" r="5" fill="#111"/>
+<polyline points="800,410 920,410" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="725" y="367" font-size="15" fill="#111" text-anchor="middle" font-weight="600">1k</text>
+<text x="725" y="465" font-size="15" fill="#111" text-anchor="middle" font-weight="600">1k</text>
+<text x="932" y="409" font-size="15" fill="#111" text-anchor="start" font-weight="600">GPIO25</text>
+<text x="932" y="425" font-size="12" fill="#555" text-anchor="start">door 1 TX</text>
+<text x="158" y="535" font-size="15" fill="#111" text-anchor="end" font-weight="600">WHITE</text>
+<rect x="162" y="522" width="16" height="16" rx="0" fill="#fff" stroke="#111" stroke-width="2.2"/>
+<polyline points="178,530 920,530" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="300" cy="530" r="5" fill="#111"/>
+<polyline points="300,530 300,542" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="284,542 316,542" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="290,548 310,548" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="296,554 304,554" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="932" y="535" font-size="15" fill="#111" text-anchor="start" font-weight="600">GND</text>
+<polyline points="20,590 900,590" fill="none" stroke="#bbb" stroke-width="1.5" stroke-linejoin="round"/>
+<rect x="20" y="650" width="150" height="520" rx="8" fill="#fff" stroke="#111" stroke-width="2.2"/>
+<text x="95" y="636" font-size="16" fill="#111" text-anchor="middle" font-weight="600">Door 2 opener</text>
+<text x="95" y="678" font-size="12" fill="#555" text-anchor="middle">wall button terminals</text>
+<text x="95" y="910" font-size="12" fill="#555" text-anchor="middle">the existing wall</text>
+<text x="95" y="927" font-size="12" fill="#555" text-anchor="middle">button stays</text>
+<text x="95" y="944" font-size="12" fill="#555" text-anchor="middle">connected here</text>
+<text x="158" y="765" font-size="15" fill="#d1242f" text-anchor="end" font-weight="600">RED</text>
+<rect x="162" y="752" width="16" height="16" fill="#d1242f"/>
+<polyline points="178,760 300,760" fill="none" stroke="#d1242f" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="240" cy="760" r="5" fill="#d1242f"/>
+<polyline points="240,760 240,932 414,932" fill="none" stroke="#d1242f" stroke-width="3" stroke-linejoin="round"/>
+<text x="300" y="676" font-size="17" fill="#111" text-anchor="start" font-weight="600">Door 2 receive</text>
+<text x="300" y="695" font-size="12" fill="#555" text-anchor="start">listens to the red wire</text>
+<rect x="300" y="750" width="70" height="20" rx="0" fill="#fff" stroke="#111" stroke-width="2.2"/>
+<text x="335" y="740" font-size="15" fill="#111" text-anchor="middle" font-weight="600">47k</text>
+<polyline points="370,760 480,760" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="425" cy="760" r="5" fill="#111"/>
+<text x="468" y="752" font-size="12" fill="#555" text-anchor="end">B</text>
+<polyline points="425,760 425,785" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<rect x="415" y="785" width="20" height="60" rx="0" fill="#fff" stroke="#111" stroke-width="2.2"/>
+<polyline points="425,845 425,865" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="409,865 441,865" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="415,871 435,871" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="421,877 429,877" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="443" y="820" font-size="15" fill="#111" text-anchor="start" font-weight="600">10k</text>
+<circle cx="488" cy="760" r="30" fill="#fff" stroke="#111" stroke-width="2.2"/>
+<polyline points="480,742 480,778" fill="none" stroke="#111" stroke-width="4" stroke-linejoin="round"/>
+<polyline points="480,752 504,736" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="504,736 504,716" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="480,768 504,784" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="504,784 504,804" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<polygon points="502.3,782.9 489.3,780.8 495.4,771.7" fill="#111"/>
+<text x="512" y="728" font-size="12" fill="#555" text-anchor="start">C</text>
+<text x="512" y="802" font-size="12" fill="#555" text-anchor="start">E</text>
+<polyline points="504,716 504,716 920,716" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="504,804 504,865" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="488,865 520,865" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="494,871 514,871" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="500,877 508,877" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="530" y="758" font-size="15" fill="#111" text-anchor="start" font-weight="600">Q3</text>
+<text x="530" y="776" font-size="13" fill="#555" text-anchor="start">2N3904</text>
+<rect x="670" y="660" width="70" height="20" rx="0" fill="#fff" stroke="#111" stroke-width="2.2"/>
+<polyline points="670,670 640,670 640,716" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="640" cy="716" r="5" fill="#111"/>
+<text x="705" y="652" font-size="15" fill="#111" text-anchor="middle" font-weight="600">10k pull-up</text>
+<polyline points="740,670 790,670 790,656" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="778,656 802,656" fill="none" stroke="#111" stroke-width="3" stroke-linejoin="round"/>
+<text x="808" y="661" font-size="15" fill="#111" text-anchor="start" font-weight="600">3V3</text>
+<text x="808" y="676" font-size="11" fill="#555" text-anchor="start">same as door 1</text>
+<text x="932" y="715" font-size="15" fill="#111" text-anchor="start" font-weight="600">GPIO35</text>
+<text x="932" y="731" font-size="12" fill="#555" text-anchor="start">door 2 RX</text>
+<text x="300" y="1002" font-size="17" fill="#111" text-anchor="start" font-weight="600">Door 2</text>
+<text x="300" y="1022" font-size="17" fill="#111" text-anchor="start" font-weight="600">transmit</text>
+<text x="300" y="1041" font-size="12" fill="#555" text-anchor="start">pulls the red wire</text>
+<text x="300" y="1056" font-size="12" fill="#555" text-anchor="start">to ground</text>
+<circle cx="430" cy="1020" r="30" fill="#fff" stroke="#111" stroke-width="2.2"/>
+<polyline points="438,1002 438,1038" fill="none" stroke="#111" stroke-width="4" stroke-linejoin="round"/>
+<polyline points="438,1012 414,996" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="414,996 414,976" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="438,1028 414,1044" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="414,1044 414,1064" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<polygon points="415.7,1042.9 422.6,1031.7 428.7,1040.8" fill="#111"/>
+<text x="406" y="988" font-size="12" fill="#555" text-anchor="end">C</text>
+<text x="406" y="1062" font-size="12" fill="#555" text-anchor="end">E</text>
+<polyline points="414,976 414,932" fill="none" stroke="#d1242f" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="414,1064 414,1140" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="414" cy="1140" r="5" fill="#111"/>
+<text x="462" y="1070" font-size="15" fill="#111" text-anchor="start" font-weight="600">Q4</text>
+<text x="462" y="1088" font-size="13" fill="#555" text-anchor="start">2N2222</text>
+<polyline points="438,1020 660,1020" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="480" y="1012" font-size="12" fill="#555" text-anchor="start">B</text>
+<circle cx="580" cy="1020" r="5" fill="#111"/>
+<polyline points="580,1020 580,1050" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<rect x="570" y="1050" width="20" height="60" rx="0" fill="#fff" stroke="#111" stroke-width="2.2"/>
+<polyline points="580,1110 580,1140" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="580" cy="1140" r="5" fill="#111"/>
+<text x="598" y="1086" font-size="15" fill="#111" text-anchor="start" font-weight="600">10k</text>
+<circle cx="660" cy="1020" r="5" fill="#111"/>
+<polyline points="660,995 660,1045" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="660,995 690,995" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<rect x="690" y="985" width="70" height="20" rx="0" fill="#fff" stroke="#111" stroke-width="2.2"/>
+<polyline points="760,995 800,995" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="660,1045 690,1045" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<rect x="690" y="1035" width="70" height="20" rx="0" fill="#fff" stroke="#111" stroke-width="2.2"/>
+<polyline points="760,1045 800,1045" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="800,995 800,1045" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="800" cy="1020" r="5" fill="#111"/>
+<polyline points="800,1020 920,1020" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="725" y="977" font-size="15" fill="#111" text-anchor="middle" font-weight="600">1k</text>
+<text x="725" y="1075" font-size="15" fill="#111" text-anchor="middle" font-weight="600">1k</text>
+<text x="932" y="1019" font-size="15" fill="#111" text-anchor="start" font-weight="600">GPIO26</text>
+<text x="932" y="1035" font-size="12" fill="#555" text-anchor="start">door 2 TX</text>
+<text x="158" y="1145" font-size="15" fill="#111" text-anchor="end" font-weight="600">WHITE</text>
+<rect x="162" y="1132" width="16" height="16" rx="0" fill="#fff" stroke="#111" stroke-width="2.2"/>
+<polyline points="178,1140 660,1140" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="300" cy="1140" r="5" fill="#111"/>
+<polyline points="300,1140 300,1152" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="284,1152 316,1152" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="290,1158 310,1158" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="296,1164 304,1164" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="674" y="1145" font-size="12" fill="#555" text-anchor="start">same ground as door 1</text>
+<text x="550" y="1215" font-size="13" fill="#555" text-anchor="middle">All ground symbols, both WHITE terminals and the ESP32 GND pin are one connection. Power the ESP32 from USB, not from the opener.</text>
+</svg>
